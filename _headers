@@ -1,0 +1,7 @@
+# Prerendered without a file extension, so the asset server can't infer these.
+/api/rss
+  Content-Type: application/rss+xml; charset=utf-8
+  Cache-Control: public, max-age=3600
+/api/sitemap
+  Content-Type: application/xml; charset=utf-8
+  Cache-Control: public, max-age=3600

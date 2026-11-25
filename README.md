@@ -8,7 +8,7 @@ Personal site — writing, case studies, and thoughts on building fast, accessib
 - **Language:** TypeScript (strict)
 - **Content:** MDsveX (Markdown + Svelte)
 - **Styling:** CSS custom properties, no frameworks
-- **Deployment:** Vercel
+- **Deployment:** Cloudflare Workers
 - **Testing:** Vitest
 - **Linting:** OXC
 
@@ -42,14 +42,13 @@ pnpm lint
 
 ## Deploy
 
-Push to `main`. Vercel deploys automatically via the `@sveltejs/adapter-vercel` adapter.
-
-For manual deployment:
+Cloudflare Workers via `@sveltejs/adapter-cloudflare`, configured in `wrangler.jsonc`:
 
 ```bash
-pnpm build
-npx vercel --prod
+pnpm run deploy
 ```
+
+Use `pnpm run deploy`, not `pnpm deploy`, which is a pnpm builtin. www redirects to the apex via a zone Redirect Rule.
 
 ## Project structure
 
