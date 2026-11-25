@@ -1,9 +1,9 @@
 <script lang="ts">
-	import '$lib/styles/tokens.css';
-	import '$lib/styles/reset.css';
-	import '$lib/styles/prose.css';
-	import Header from '$lib/components/Header.svelte';
-	import Footer from '$lib/components/Footer.svelte';
+	import '#lib/styles/tokens.css';
+	import '#lib/styles/reset.css';
+	import '#lib/styles/prose.css';
+	import Header from '#lib/components/Header.svelte';
+	import Footer from '#lib/components/Footer.svelte';
 
 	import type { Snippet } from 'svelte';
 

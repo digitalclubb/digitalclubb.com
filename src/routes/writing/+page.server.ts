@@ -1,4 +1,4 @@
-import { getWritingEntries } from '$lib/utils/content';
+import { getWritingEntries } from '#lib/utils/content.js';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async () => {

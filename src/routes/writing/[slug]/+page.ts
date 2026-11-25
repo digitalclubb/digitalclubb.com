@@ -1,7 +1,7 @@
 import { error } from '@sveltejs/kit';
-import { readingTime } from '$lib/utils/reading-time';
+import { readingTime } from '#lib/utils/reading-time.js';
 import type { PageLoad } from './$types';
-import type { WritingMeta } from '$lib/utils/content';
+import type { WritingMeta } from '#lib/utils/content.js';
 import type { Component } from 'svelte';
 
 type MdModule = {
@@ -10,8 +10,8 @@ type MdModule = {
 };
 
 export const load: PageLoad = async ({ params }) => {
-	const modules = import.meta.glob<MdModule>('$content/writing/*.md', { eager: true });
-	const rawModules = import.meta.glob('$content/writing/*.md', {
+	const modules = import.meta.glob<MdModule>('/src/lib/content/writing/*.md', { eager: true });
+	const rawModules = import.meta.glob('/src/lib/content/writing/*.md', {
 		eager: true,
 		query: '?raw',
 		import: 'default'

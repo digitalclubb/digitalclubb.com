@@ -1,6 +1,6 @@
 import { error } from '@sveltejs/kit';
 import type { PageLoad } from './$types';
-import type { WorkMeta } from '$lib/utils/content';
+import type { WorkMeta } from '#lib/utils/content.js';
 import type { Component } from 'svelte';
 
 type MdModule = {
@@ -9,7 +9,7 @@ type MdModule = {
 };
 
 export const load: PageLoad = async ({ params }) => {
-	const modules = import.meta.glob<MdModule>('$content/work/*.md', { eager: true });
+	const modules = import.meta.glob<MdModule>('/src/lib/content/work/*.md', { eager: true });
 
 	let resolved: MdModule | undefined;
 	for (const [key, mod] of Object.entries(modules)) {

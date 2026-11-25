@@ -1,6 +1,6 @@
 <script lang="ts">
-	import SEO from '$lib/components/SEO.svelte';
-	import PageHeader from '$lib/components/PageHeader.svelte';
+	import SEO from '#lib/components/SEO.svelte';
+	import PageHeader from '#lib/components/PageHeader.svelte';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();

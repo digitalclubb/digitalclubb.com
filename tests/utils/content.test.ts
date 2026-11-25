@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { readingTime } from '$lib/utils/reading-time';
+import { readingTime } from '#lib/utils/reading-time.js';
 
 describe('content utilities', () => {
 	it('readingTime returns a string with min read suffix', () => {

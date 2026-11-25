@@ -1,6 +1,6 @@
 <script lang="ts">
-	import SEO from '$lib/components/SEO.svelte';
-	import { formatDate } from '$lib/utils/date';
+	import SEO from '#lib/components/SEO.svelte';
+	import { formatDate } from '#lib/utils/date.js';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();

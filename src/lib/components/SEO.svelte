@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { siteConfig } from '$lib/config';
+	import { siteConfig } from '#lib/config.js';
 
 	interface Props {
 		title?: string;

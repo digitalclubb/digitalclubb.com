@@ -1,5 +1,5 @@
-import { siteConfig } from '$lib/config';
-import { getWorkEntries, getWritingEntries } from '$lib/utils/content';
+import { siteConfig } from '#lib/config.js';
+import { getWorkEntries, getWritingEntries } from '#lib/utils/content.js';
 import type { RequestHandler } from './$types';
 
 export const prerender = true;

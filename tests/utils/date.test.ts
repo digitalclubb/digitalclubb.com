@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { formatDate, isoDate } from '$lib/utils/date';
+import { formatDate, isoDate } from '#lib/utils/date.js';
 
 describe('formatDate', () => {
 	it('formats a date string in en-GB format', () => {

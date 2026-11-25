@@ -25,7 +25,7 @@ type MdModule = {
 };
 
 export async function getWorkEntries(): Promise<WorkMeta[]> {
-	const modules = import.meta.glob<MdModule>('$content/work/*.md', { eager: true });
+	const modules = import.meta.glob<MdModule>('/src/lib/content/work/*.md', { eager: true });
 	const entries: WorkMeta[] = [];
 
 	for (const [path, module] of Object.entries(modules)) {
@@ -41,8 +41,8 @@ export async function getWorkEntries(): Promise<WorkMeta[]> {
 }
 
 export async function getWritingEntries(): Promise<WritingMeta[]> {
-	const modules = import.meta.glob<MdModule>('$content/writing/*.md', { eager: true });
-	const rawModules = import.meta.glob('$content/writing/*.md', {
+	const modules = import.meta.glob<MdModule>('/src/lib/content/writing/*.md', { eager: true });
+	const rawModules = import.meta.glob('/src/lib/content/writing/*.md', {
 		eager: true,
 		query: '?raw',
 		import: 'default'
