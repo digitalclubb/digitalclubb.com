@@ -12,17 +12,17 @@ url: "https://implera.ai"
 
 AI coding assistants are writing more code than ever. Teams merge dozens of AI-generated pull requests a week, but nobody is watching what that does to the codebase. Test coverage drops, security patterns slip in, architectural boundaries erode.
 
-Existing tools focus on either security scanning or code metrics in isolation. SonarQube gives you code smells. Snyk gives you vulnerabilities. CodeClimate gives you maintainability grades. None give you a single, explainable score across all quality dimensions that tracks over time. And none combine deterministic static analysis with AI-powered contextual review.
+Existing tools focus on either security scanning or code metrics in isolation. SonarQube gives you code smells, Snyk gives you vulnerabilities and CodeClimate gives you maintainability grades. None of them give you a single, explainable score across all quality dimensions that tracks over time, nor do they combine deterministic static analysis with AI-powered contextual review.
 
-Implera started as an AI code generation platform. Ideas went in, pull requests came out via an agent pipeline running on AWS ECS workers. That put it in direct competition with Cursor, Copilot and every other AI coding tool. The pivot was to stop generating code and start watching what those tools produce. Complementary rather than competitive. The technical pivot was equally deliberate: ripping out the entire agent, worker and queue infrastructure and replacing it with a single serverless function running 21 deterministic analysis steps. Simpler, cheaper and faster to ship.
+Implera started as an AI code generation platform. Ideas went in, pull requests came out via an agent pipeline running on AWS ECS workers. That put it in direct competition with Cursor, Copilot and every other AI coding tool. The pivot was to stop generating code and start watching what those tools produce, which makes it complementary rather than competitive. The technical pivot went with it: the entire agent, worker and queue infrastructure was ripped out and replaced with a single serverless function running 21 deterministic analysis steps, which is simpler, cheaper and faster to ship.
 
 ## Problem
 
 The question Implera answers is straightforward: is my codebase getting better or worse?
 
-Teams adopting AI coding tools see velocity increase but have no structured way to track the quality impact. Test ratios decline. Security anti-patterns appear. Dependency hygiene slips. These changes are individually small but compound over time.
+Teams adopting AI coding tools see velocity increase but have no structured way to track the quality impact. Test ratios decline, security anti-patterns appear and dependency hygiene slips. Each change is small on its own but they compound over time.
 
-Manual code review catches some of this, but reviewers are optimising for correctness and functionality, not for systemic quality trends. By the time someone notices that test coverage has dropped from 80% to 55%, the debt is already significant.
+Manual code review catches some of this, but reviewers are optimising for correctness and functionality, not for systemic quality trends. By the time someone notices that test coverage has dropped from 80% to 55%, the debt's already significant.
 
 ## Approach
 
@@ -30,7 +30,7 @@ Manual code review catches some of this, but reviewers are optimising for correc
 
 A GitHub App handles repository access with read-only permissions. Installation tokens are cached for 55 minutes with in-flight deduplication for concurrent requests. All GitHub API calls go through a rate-limit-aware fetch wrapper with exponential backoff.
 
-Implera never writes to your repository. No pull requests, no commits, no branch creation. This limits what the product can do (no auto-fix, no suggested changes in diffs) but it means the GitHub App needs minimal permissions and users trust it faster.
+Implera never writes to your repository: no pull requests, no commits, no branch creation. This limits what the product can do (no auto-fix, no suggested changes in diffs) but it means the GitHub App needs minimal permissions and users trust it faster.
 
 ### Seven quality domains
 
@@ -46,11 +46,9 @@ Each repository is scored out of 100 across seven weighted domains:
 
 ### Two-layer analysis
 
-Analysis runs in two layers.
-
 The deterministic layer runs first as a single serverless function. Twenty-one sequential steps fetch the repository tree via a single recursive GitHub API call, filter and process up to 500 files and run pattern-based detections: 13 secret patterns, 16 dangerous API patterns, 10 accessibility patterns and 13 heavy import detections. It parses coverage reports, lockfiles and import graphs, detects circular dependencies via depth-first search, analyses 30 commits of git history for change coupling and scans transitive dependencies against OSV. This completes in 20 to 30 seconds for most repositories and produces a baseline score.
 
-The AI layer runs in the background. Seven domain-specific reviewers are queued and processed by a cron worker running every minute. Each reviewer selects 10 to 15 high-signal files for its domain and sends them to Claude Haiku with a structured prompt requesting JSON output: summary, up to 8 findings with severity, confidence, file, line, evidence, explanation and recommendation. Findings are validated against actual file contents to prevent hallucination. If Claude references a file that does not exist, the finding is filtered out.
+The AI layer runs in the background. Seven domain-specific reviewers are queued and processed by a cron worker running every minute. Each reviewer selects 10 to 15 high-signal files for its domain and sends them to Claude Haiku with a structured prompt requesting JSON output: summary, up to 8 findings with severity, confidence, file, line, evidence, explanation and recommendation. Findings are validated against actual file contents to prevent hallucination. If Claude references a file that doesn't exist, the finding is filtered out.
 
 AI scores replace the deterministic scores when they complete. The bet is that an AI examining actual test quality and real code patterns is more accurate than counting test files. Once all seven reviewers finish, the overall score is recomputed.
 
@@ -60,7 +58,7 @@ PR quality gates enforce per-domain thresholds on every pull request via GitHub 
 
 ### Webhook-driven analysis
 
-Push events trigger analysis automatically for Pro users. The webhook handler validates the event, triggers the deterministic layer and queues the AI reviews. This means the score stays current without manual intervention.
+Push events trigger analysis automatically for Pro users. The webhook handler validates the event, triggers the deterministic layer and queues the AI reviews, so the score stays current without manual intervention.
 
 ### Technical decisions
 
@@ -68,7 +66,7 @@ SvelteKit with Svelte 5 runes, TypeScript, Tailwind CSS v4, Supabase for authent
 
 The frontend polls every 5 seconds while AI reviews are running. Score trend charts use ResizeObserver for responsive SVG rendering. Server-side syntax highlighting uses Shiki with dual-theme support via CSS variables.
 
-The test suite has 373 unit tests across 20 files, running in under a second on Vitest. Tests encode what users expect, not how code works. Mocking happens at boundaries only: Supabase and GitHub API.
+The test suite has 373 unit tests across 20 files, running in under a second on Vitest. Tests encode what users expect rather than how the code works. Mocking happens at boundaries only: Supabase and GitHub API.
 
 ### Performance hardening
 
@@ -78,7 +76,7 @@ Demo pages use incremental static regeneration with a 24-hour edge cache and Cac
 
 ### Deterministic-first, AI-second
 
-Users see a dashboard with no scores while the AI layer runs. The deterministic layer completes in under 30 seconds, but those scores are deliberately hidden. A score of 95 that drops to 20 after AI review would destroy trust. The alternative was showing the deterministic score with a "provisional" label, but that felt worse than showing nothing. Users wait 2 to 5 minutes for the full result.
+Users see a dashboard with no scores while the AI layer runs. The deterministic layer completes in under 30 seconds, but those scores are held back. A score of 95 that drops to 20 after AI review would destroy trust. The alternative was showing the deterministic score with a "provisional" label, but that felt worse than showing nothing. Users wait 2 to 5 minutes for the full result.
 
 ### 500 file cap
 
@@ -86,25 +84,25 @@ The analysis runs in a single serverless function with a 60-second timeout. Fetc
 
 Most repositories under 1,000 files complete in 15 to 25 seconds. Repositories with 2,000 to 5,000 files take 40 to 55 seconds and occasionally time out on the content-fetching step. Root path scoping lets monorepo users target a specific workspace. For very large repositories, the public API and CI integration run analysis in a less time-constrained environment.
 
-The alternative was a queue-based architecture. The previous version of the product ran on AWS ECS with SQS workers. That infrastructure was deliberately removed. The simplicity of one function and one request is worth the constraint.
+The alternative was a queue-based architecture. The previous version of the product ran on AWS ECS with SQS workers. That infrastructure was removed because the simplicity of one function and one request is worth the constraint.
 
 ### AI scores replace deterministic scores
 
-When Claude reviews a domain, its score overwrites the heuristic score entirely. The risk is hallucination. Mitigation is structural: findings are validated against actual file contents, capped at 8 per domain and rejected if they reference files that do not exist. When a user dismisses a finding, the domain score recalculates in real time and the overall score updates.
+When Claude reviews a domain, its score overwrites the heuristic score entirely. The risk is hallucination. Mitigation is structural: findings are validated against actual file contents, capped at 8 per domain and rejected if they reference files that don't exist. When a user dismisses a finding, the domain score recalculates in real time and the overall score updates.
 
 ### Claude Haiku over larger models
 
 Each analysis triggers 8 API calls (7 domain reviewers plus a context review). At Haiku pricing, a full analysis costs roughly $0.08. With Sonnet that would be roughly $0.80. With Opus, roughly $8. At scale, the difference between $0.08 and $8 per analysis is the difference between a viable free tier and unsustainable unit economics.
 
-Haiku's structured output quality is sufficient. The prompts constrain output to JSON with a fixed schema, which smaller models handle reliably. Prompt engineering (structural context, file-level test coverage data, directory tree and API route enumeration) matters more than model size.
+Haiku's structured output quality is good enough. The prompts constrain output to JSON with a fixed schema, which smaller models handle reliably. Prompt engineering (structural context, file-level test coverage data, directory tree and API route enumeration) matters more than model size.
 
 ### Read-only access
 
-Implera never writes to your repository. This rules out auto-fix suggestions and inline code changes. But it means the GitHub App needs minimal permissions and reduces the trust barrier to connecting a codebase. Every competitor in this space asks for write access.
+Implera never writes to your repository. This rules out auto-fix suggestions and inline code changes, but it means the GitHub App needs minimal permissions and reduces the trust barrier to connecting a codebase. Every competitor in this space asks for write access.
 
 ### Cloud-only
 
-Supabase and Vercel mean no self-hosting option. Enterprise teams with air-gapped environments cannot use it. The tradeoff is velocity: deploying to Vercel with zero infrastructure management lets one person ship weekly.
+Supabase and Vercel mean no self-hosting option. Enterprise teams with air-gapped environments can't use it. The tradeoff is velocity: deploying to Vercel with zero infrastructure management lets one person ship weekly.
 
 ## Outcome
 

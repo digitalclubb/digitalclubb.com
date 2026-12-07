@@ -1,111 +1,107 @@
 ---
 title: "Reuse knowledge, not code"
 date: "2026-04-13"
-summary: "Shared code was never about DRY. It was about consistency. But shared implementations are not the only way to achieve it. A look at why shared abstractions break at scale, what AI changes about the cost of duplication and why reusing knowledge matters more than reusing code."
+summary: "Shared code was never really about DRY. It was about consistency and shared implementations aren't the only way to get it. Why shared abstractions break at scale, what AI changes about the cost of duplication and why reusing knowledge matters more than reusing code."
 published: true
 tags: ["engineering", "AI", "architecture", "opinion"]
 ---
 
-A shared component library that started as six well-scoped primitives grew over three years into a tangled dependency that served fourteen teams. Every release required coordination across four time zones. A single button variant change took eleven weeks from proposal to production because the blast radius touched every consumer. Teams stopped requesting changes and started building workarounds.
+A shared component library started as six well-scoped primitives. Over three years it grew into a tangled dependency serving fourteen teams. Every release needed coordinating across four time zones. Changing a single button variant took eleven weeks from proposal to production because the blast radius touched every consumer. Teams stopped asking for changes and started building workarounds.
 
-The library that was meant to accelerate delivery became the thing slowing it down.
+The library that was meant to speed up delivery ended up slowing it down.
 
-That is not an edge case. At enterprise scale, it is the norm. And it starts with a principle most of us have never seriously questioned.
+At enterprise scale that's normal and it starts with a principle most of us have never seriously questioned.
 
 ---
 
 ## Shared code was never really about DRY
 
-Nobody builds a component library because they read a chapter on Don't Repeat Yourself. They build it for consistency. They want buttons that look the same, interactions that behave the same, patterns that hold across products and teams. DRY is the principle people cite, but consistency and reuse are the actual goals.
+Nobody builds a component library because they read a chapter on Don't Repeat Yourself. They build it for consistency: buttons that look the same, interactions that behave the same and patterns that hold across products and teams. DRY is the principle people quote, but consistency is what they're after.
 
-That distinction matters because the argument is not with DRY. It is with the assumption that shared implementations are the best mechanism for achieving consistency at scale.
+That distinction matters, because my argument isn't with DRY. It's with the assumption that shared implementations are the best way to get consistency at scale.
 
-Shared abstractions follow a predictable decay. They start simple. They accumulate edge cases from different teams. They become harder to reason about. Every modification carries wider impact. What began as a vehicle for consistency becomes coupling and coupling at enterprise scale is a delivery risk.
+Shared abstractions decay in a predictable way. They start simple, pick up edge cases from different teams and get harder to reason about, until every change has a wide impact. Something built for consistency turns into coupling and coupling at enterprise scale is a delivery risk.
 
-Sandi Metz identified this a decade ago in [The Wrong Abstraction](https://sandimetz.com/blog/2016/1/20/the-wrong-abstraction):
+Sandi Metz described this a decade ago in [The Wrong Abstraction](https://sandimetz.com/blog/2016/1/20/the-wrong-abstraction):
 
 > "Duplication is far cheaper than the wrong abstraction."
 
-Sandi described the pattern precisely. A developer extracts duplication into a shared abstraction. Requirements shift. The next developer adds a parameter. Then a conditional. Each change is rational in isolation. But the abstraction accumulates scar tissue until nobody dares touch it because the blast radius is unknown.
+She laid out the pattern clearly. A developer extracts duplication into a shared abstraction. Requirements shift, so the next developer adds a parameter, then a conditional. Each change makes sense on its own, but the abstraction builds up scar tissue until nobody dares touch it because nobody knows what it'll break.
 
-Sandi argued for a healthier relationship with abstraction. Recognise when it is wrong, unwind it, try again.
+Her answer was a healthier relationship with abstraction: recognise when it's wrong, unwind it and try again.
 
-I am arguing something adjacent. The goal was always consistency. The question is whether shared implementations are still the best way to get it.
+I'm arguing something next to that. The goal was always consistency, so the question is whether shared implementations are still the best way to get it.
 
 ---
 
 ## What has changed
 
-AI has altered the cost profile of software development. Generating well-structured code from a clear specification is now fast. Re-implementing logic that took a developer hours in 2020 can take minutes in 2026.
+AI has changed the cost of building software. Generating well-structured code from a clear specification is now quick. Logic that took a developer hours to write in 2020 can be re-implemented in minutes in 2026.
 
-To be precise: AI has reduced the cost of producing code. It has not equally reduced the cost of producing *correct* code. Generated implementations still need testing, review and integration. The economics have shifted, but they have not collapsed.
+To be clear, AI has cut the cost of producing code. It hasn't cut the cost of producing *correct* code by the same amount. Generated code still needs testing, review and integration. The economics have shifted, but they haven't collapsed.
 
-What has changed decisively is the ratio. Writing code used to be the expensive part. Now it is one of the cheaper parts. The expensive parts, coordination, integration, understanding, maintenance, have not moved.
+What has clearly changed is the ratio. Writing code used to be the expensive part and now it's one of the cheaper parts. Coordination, integration, understanding and maintenance were expensive before and still are.
 
-We are still reaching for shared implementations as the default answer to consistency. That instinct was shaped by a cost structure that no longer applies.
+Yet we still reach for shared implementations as the default answer to consistency. That habit formed under a cost structure that no longer applies.
 
 ---
 
 ## Reuse knowledge, not code
 
-If code is cheap to produce, the value of sharing implementations diminishes relative to the cost of maintaining them. What remains valuable is sharing understanding.
+If code is cheap to produce, sharing implementations is worth less compared with the cost of maintaining them. What's still worth sharing is understanding.
 
-Instead of asking "how do we share this implementation?", the better question becomes: what is the canonical way this should behave? What constraints matter? What are the non-negotiables? Consistency is still the goal. The mechanism changes.
+So instead of asking how to share an implementation, ask what the canonical behaviour should be. What constraints matter? What are the non-negotiables? Consistency is still the goal. Only the mechanism changes.
 
-A design system makes this concrete. The valuable part was never the npm package. It was the decisions encoded within it. Spacing scales, colour semantics, interaction patterns, accessibility requirements. Those decisions are knowledge. The code that implements them is a vehicle. If ten teams implement the same specification independently and the results are consistent, the goal is met. It does not matter that the code is different.
+A design system makes this concrete. The valuable part was never the npm package but the decisions encoded in it: spacing scales, colour semantics, interaction patterns and accessibility requirements. Those decisions are knowledge and the code is just how they get delivered. If ten teams implement the same specification independently and the results are consistent, you've got what you wanted and it doesn't matter that the code differs.
 
-The obvious counter-argument: the package *enforces* those decisions. Remove it and you are relying on every team to correctly interpret a specification.
+The obvious objection is that the package *enforces* those decisions. Take it away and you're relying on every team to read a specification correctly.
 
-That is a weaker guarantee. But consider what the stronger guarantee actually costs. A shared package at enterprise scale means version pinning across dozens of consumers, coordinated releases, migration guides, breaking change negotiations and a platform team that becomes a bottleneck for the very consistency it was meant to protect. The enforcement is real, but so is the drag.
+That's a weaker guarantee. But look at what the stronger one costs. A shared package at enterprise scale means version pinning across dozens of consumers, coordinated releases, migration guides, negotiations over breaking changes and a platform team that becomes a bottleneck for the consistency it was set up to protect. The enforcement is real, but so is the drag.
 
-The question is not whether enforcement has value. It is whether the coordination cost of that enforcement exceeds the cost of occasional drift. At sufficient scale, it often does.
+Enforcement clearly has value. What I'm questioning is whether its coordination cost is higher than the cost of occasional drift. At enough scale, it often is.
 
 ---
 
 ## What this looks like in practice
 
-This is where most "rethink DRY" arguments stop. Here is what it actually takes.
+Most "rethink DRY" arguments stop at this point, so here's what it takes to do it.
 
-**Specifications become the product.** Platform teams stop shipping packages and start shipping specifications that are precise enough for both humans and AI to implement from. Not vague design principles. Versioned, testable definitions of behaviour, constraints and acceptance criteria. If your specification is ambiguous enough that two engineers would interpret it differently, it is too loose for AI to implement reliably.
+**Specifications become the product.** Platform teams stop shipping packages and start shipping specifications precise enough for both people and AI to implement from. I don't mean vague design principles. I mean versioned, testable definitions of behaviour, constraints and acceptance criteria. If two engineers would read your specification differently, it's too loose for AI to implement reliably.
 
-**Observability replaces enforcement.** Instead of enforcing reuse at build time, you monitor what exists across the organisation. Where does similar logic exist? How has it diverged? Where are inconsistencies emerging that actually matter? The tooling for this at enterprise scale is still maturing, but the building blocks exist: static analysis for structural similarity, AI for comparing implementations against specifications. Organisations investing here now will be better positioned than those doubling down on monolithic shared libraries.
+**Observability replaces enforcement.** Rather than enforcing reuse at build time, you monitor what exists across the organisation. Where does similar logic live? How has it diverged? Where are inconsistencies appearing that matter? The tooling for this at enterprise scale is still immature, but the building blocks are there: static analysis for structural similarity and AI for comparing implementations against specifications. Organisations investing here now will be in a better position than those doubling down on monolithic shared libraries.
 
-**The "do not duplicate" list is explicit.** Some things should never be locally owned:
+**The "do not duplicate" list is explicit.** Some things should never be owned locally:
 
 - Security-sensitive logic: authentication, authorisation, token handling
 - Business rules with regulatory or compliance implications
 - API contracts and shared domain types
-- Accessibility guarantees with legal obligation
-- Data models that must remain consistent across services
+- Accessibility guarantees with a legal obligation
+- Data models that must stay consistent across services
 
-These are not just technical concerns. Getting authentication wrong in a local implementation is a vulnerability. Diverging on a data model that feeds a regulatory report is a compliance failure. The higher the cost of inconsistency, the stronger the case for a shared implementation with proper governance. Everything else is a candidate for local ownership.
+These go beyond technical concerns. Getting authentication wrong in a local implementation is a vulnerability. Diverging on a data model that feeds a regulatory report is a compliance failure. The higher the cost of inconsistency, the stronger the case for a shared implementation with proper governance. Everything else is a candidate for local ownership.
 
-**Remediation changes shape.** The hardest question: if fifty teams each have their own implementation and a critical vulnerability is found, what happens?
+**Remediation changes shape.** This is the hardest question. If fifty teams each have their own implementation and someone finds a critical vulnerability, what happens?
 
-The shared library answer sounds clean: bump the version. In practice it means: publish the fix, communicate the urgency, wait for fifty teams to update, handle the ones pinned to older versions, deal with builds that break from unrelated changes in the same release and manage the three teams two major versions behind.
+The shared library answer sounds clean: bump the version. In practice you publish the fix, explain the urgency, wait for fifty teams to update, chase the ones pinned to older versions, deal with builds broken by unrelated changes in the same release and manage the three teams who are two major versions behind.
 
-The knowledge-first alternative: strong observability identifies every instance of the affected pattern. AI generates targeted patches accounting for local context. Patches are raised as pull requests, reviewed by owning teams, merged independently. No shared dependency chain. No cascading version conflicts.
+In the knowledge-first model, good observability finds every instance of the affected pattern. AI generates targeted patches that account for local context. Those patches go in as pull requests that owning teams review and merge independently, with no shared dependency chain and no cascading version conflicts.
 
-Neither model handles cross-cutting fixes elegantly. The shared library centralises the fix and distributes the upgrade pain. The knowledge-first model distributes the fix and centralises the detection. Pick the pain you can manage.
+Neither model handles cross-cutting fixes well. The shared library centralises the fix and spreads the upgrade pain. The knowledge-first model spreads the fix and centralises the detection. Pick the pain you can manage.
 
 ---
 
 ## Where this breaks
 
-Duplication increases the surface area for drift, inconsistent behaviour and repeated mistakes. Without strong observability and clear standards, this model produces distributed chaos, not distributed ownership.
+Duplication increases the room for drift, inconsistent behaviour and repeated mistakes. Without good observability and clear standards, you get distributed chaos rather than distributed ownership.
 
-It places a higher burden on individual teams to make good local decisions. Not every team has the judgement to know when they are diverging in ways that matter. A shared library makes that decision for them. Removing it means something else has to fill the gap.
+It also puts more weight on individual teams to make good local decisions. Not every team can tell when they're diverging in a way that matters. A shared library makes that decision for them, so if you remove it something else has to fill the gap.
 
-And there is a maturity threshold. Organisations that lack strong platform teams, consistent engineering standards and a culture of documentation will not succeed with this approach. If your teams cannot maintain a README, they cannot maintain a knowledge-first model. This is not a shortcut away from discipline. It is a different form of discipline that requires more organisational maturity, not less.
+There's a maturity threshold too. Organisations without strong platform teams, consistent engineering standards and a habit of documenting things won't make this work. If your teams can't keep a README up to date, they can't run a knowledge-first model. It isn't a way to avoid discipline. It needs a different kind of discipline and more organisational maturity, not less.
 
 ---
 
-## The uncomfortable part
+## The goal hasn't changed
 
-Consistency matters. It has always mattered. But shared implementations were a means to that end, not the end itself. We treated them as synonymous for so long that questioning the mechanism feels like questioning the goal.
+Consistency has always mattered. Shared implementations were a way of getting it, but we've treated the two as the same thing for so long that questioning the mechanism feels like questioning the goal. It isn't.
 
-It is not.
-
-The teams that will move fastest are not the ones with the most shared libraries. They are the ones with the clearest shared understanding. This requires admitting that the tools we built careers on may no longer be the best way to achieve the outcomes we care about. Not because consistency stopped mattering, but because the way we achieve it has better options now.
-
-The way we build software is changing. At enterprise scale, we cannot afford to pretend otherwise.
+I expect the teams that move fastest to be the ones with the clearest shared understanding rather than the most shared libraries. Getting there means admitting that tools many of us built careers on might not be the best way to get the outcomes we care about any more. Consistency still matters. We just have better ways of getting it now.

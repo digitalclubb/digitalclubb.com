@@ -57,34 +57,34 @@
 	<div class="about-content prose">
 		<p>
 			The through-line has been the same problem: how do you build frontend systems that stay
-			fast, reliable and maintainable as everything around them changes? The tools shift. The
-			frameworks come and go. The underlying challenge does not.
+			fast, reliable and maintainable as everything around them changes? Tools and
+			frameworks come and go, but that problem hasn't changed.
 		</p>
 
 		<p>
-			What has changed is the economics. AI has made producing code cheap. Architecture,
-			testing strategy, specifications and team judgement have not. They matter more now than
-			they did before. Most teams are still optimising for a cost structure that no longer
+			What has changed is the economics. AI has made producing code cheap, but architecture,
+			testing strategy, specifications and team judgement are as expensive as ever and matter
+			more than they used to. Most teams are still optimising for a cost structure that no longer
 			applies.
 		</p>
 
 		<p>
-			I build products on the side to stay close to the craft. It is easy to lose that
-			connection when you spend most of your time leading teams. Building things keeps me
-			honest about what is actually hard.
+			I build products on the side to stay close to the craft. It's easy to lose that
+			connection when you spend most of your time leading teams and building things reminds
+			me what's hard.
 		</p>
 
 		<h2>Background</h2>
 
 		<p>
-			Before CrowdStrike, I worked across several industries. Each shaped how I think about
-			building software.
+			Before CrowdStrike, I worked across several industries. Each one changed how I think
+			about building software.
 		</p>
 
 		<p>
 			At <strong>Telegraph Media Group</strong>, I worked on the frontend platform serving
-			millions of readers. Performance at that scale is not optional. It taught me that
-			architecture decisions made early compound for years.
+			millions of readers. Performance mattered at that scale and it taught me that
+			early architecture decisions compound for years.
 		</p>
 
 		<p>
@@ -115,16 +115,16 @@
 		</p>
 
 		<p>
-			Strong typing, build tooling and testing strategy are not additions to the system. They
-			are the system. When these are treated as optional, quality becomes a matter of
-			individual discipline. When they are structural, quality becomes a default.
+			Strong typing, build tooling and testing strategy are part of the system rather than
+			extras on top of it. Treat them as optional and quality depends on individual
+			discipline. Build them in and quality becomes the default.
 		</p>
 
 		<p>
 			I think the most important shift happening in software development right now is the
 			move from code as the primary output to specifications, constraints and validation as
-			the primary output. AI is making code cheap. The teams that invest in everything around
-			the code will be the ones that benefit most.
+			the primary output. AI is making code cheap, so I think the teams that invest in
+			everything around the code will get the most out of it.
 		</p>
 
 		<p>

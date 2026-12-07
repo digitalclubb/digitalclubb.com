@@ -37,7 +37,7 @@
 			<p class="approach-description">
 				I lead frontend engineers and SDETs. The focus is on giving teams enough context
 				and autonomy to make good decisions without waiting for permission. Structure
-				matters, but only if it creates clarity rather than overhead.
+				helps when it creates clarity and gets in the way when it only adds overhead.
 			</p>
 		</li>
 		<li class="approach-item">
@@ -57,9 +57,9 @@
 				<h3 class="approach-title">Tooling as infrastructure</h3>
 			</div>
 			<p class="approach-description">
-				Developer experience is not a perk. When local development, CI pipelines and
-				testing feedback are fast and reliable, teams move faster and make fewer
-				mistakes. I treat this as core infrastructure.
+				When local development, CI pipelines and testing feedback are fast and reliable,
+				teams move faster and make fewer mistakes. That's why I treat developer
+				experience as core infrastructure rather than a perk.
 			</p>
 		</li>
 		<li class="approach-item">
@@ -69,8 +69,8 @@
 			</div>
 			<p class="approach-description">
 				I work with SDETs to embed quality into architecture and automation.
-				Accessibility, visual regression and test coverage should be structural
-				guarantees, not things that depend on someone catching them in review.
+				Accessibility, visual regression and test coverage should be built into
+				the system rather than relying on someone catching problems in review.
 			</p>
 		</li>
 		<li class="approach-item">
@@ -79,7 +79,7 @@
 				<h3 class="approach-title">AI in the development lifecycle</h3>
 			</div>
 			<p class="approach-description">
-				I'm bringing AI into how we build software. Not as a novelty, but as a reason
+				I'm bringing AI into how we build software and using it as a reason
 				to rethink what pipelines, specifications and review need to look like when
 				code is cheap to produce and expensive to validate.
 			</p>

@@ -1,127 +1,125 @@
 ---
 title: "Rolling out Shape Up in a large organisation"
 date: "2026-04-18"
-summary: "Shape Up promises uninterrupted delivery cycles, real cooldowns and a healthier relationship with backlogs. Rolling it out in an established organisation is harder than it looks. The parts that have worked, the parts that fight back and what I am still figuring out."
+summary: "Shape Up promises uninterrupted delivery cycles, real cooldowns and a healthier relationship with backlogs. Rolling it out in an established organisation is harder than it looks. What has worked, what pushes back and what I'm still working out."
 published: true
 tags: ["engineering", "leadership", "process", "delivery"]
 ---
 
-[Chris Boakes](https://chrisboakes.com/) introduced me to Shape Up while we were at Houseful. I was sceptical at first. Another methodology, new vocabulary, promising to fix what the last one left behind. Then we tried it. A first phase on a subset of teams, then wider. It is now in full swing across the organisation. Not perfect. Short-lived teams still wobble. But delivery is predictable and stakeholders are properly engaged in making bets rather than filling up sprints.
+[Chris Boakes](https://chrisboakes.com/) introduced me to Shape Up while we were at Houseful. I was sceptical at first: another methodology with new vocabulary, promising to fix whatever the last one didn't. Then we tried it, first with a subset of teams and then more widely and it's now in full swing across the organisation. It isn't perfect and short-lived teams still wobble, but delivery is predictable and stakeholders are properly involved in making bets rather than filling up sprints.
 
-I am now introducing Shape Up at another established organisation. It is harder this time. This is what I have learned from both.
+I'm now introducing Shape Up at another established organisation and it's harder this time. This is what I've learned from both.
 
 ---
 
-## What Shape Up actually is
+## What Shape Up is
 
-Shape Up is Basecamp's alternative to Scrum and it is [documented openly](https://basecamp.com/shapeup) if you want the full reference. The short version.
+Shape Up is Basecamp's alternative to Scrum. It's [documented openly](https://basecamp.com/shapeup) if you want the full reference, but here's a summary.
 
-Work happens in fixed cycles of uninterrupted delivery time. Between cycles, teams go into cooldown. Senior people shape pitches that describe a problem, a rough solution and a boundary. At the start of each cycle, a betting table decides which pitches get resourced. That is the bet. The team commits to landing the work at the shaped scope inside the cycle. If they cannot, scope is cut or the bet fails. Cycles do not extend.
+Work happens in fixed cycles of uninterrupted delivery time, with a cooldown between cycles. Senior people shape pitches that describe a problem, a rough solution and its boundaries. At the start of each cycle a betting table decides which pitches get resourced and that's the bet. The team commits to landing the work at the shaped scope inside the cycle. If they can't, scope gets cut or the bet fails. Cycles don't get extended.
 
-Three ideas carry most of the value.
+Most of the value comes from three ideas.
 
-**Appetite replaces estimate.** The question is not "how long will this take?" It is "how much time is this worth?" One is a cost question. The other is a business question. Only the second produces commitment.
+**Appetite replaces estimate.** Instead of asking how long something will take, you ask how much time it's worth. The first is a cost question and the second is a business question and only the second gets people to commit.
 
-**Betting tables replace backlogs.** Stakeholders stop hoarding ideas and start committing to a small number of them. Every cycle is a fresh decision about what matters most.
+**Betting tables replace backlogs.** Stakeholders stop hoarding ideas and commit to a small number of them. Every cycle is a fresh decision about what matters most.
 
-**Circuit breakers replace scope creep.** If the cycle cannot hold the work, you stop. You do not slip. This sounds harsh until you experience how quickly teams learn to shape better when they know the cycle will not bail them out.
+**Circuit breakers replace scope creep.** If the work won't fit in the cycle, you stop rather than slip. That sounds harsh until you see how quickly teams learn to shape better when they know the cycle won't bail them out.
 
-It is not revolutionary. Most of the individual ideas exist elsewhere. What Shape Up does is combine them into a system that protects focus and forces honest decisions about what to actually build.
+None of this is revolutionary and most of the individual ideas exist elsewhere. What Shape Up does well is combine them into a system that protects focus and forces clear decisions about what to build.
 
 ---
 
 ## Why I think we need it
 
-The Agile Manifesto was written in 2001. Scrum was formalised in 1995. Both predate modern cloud, modern frontends, distributed systems at the scale most companies now operate and the entire mobile era. They are older than most engineers on my team.
+The Agile Manifesto was written in 2001 and Scrum was formalised in 1995. Both predate modern cloud, modern frontends, the distributed systems most companies now run and the whole mobile era. They're older than most of the engineers on my team.
 
-Software has become more complex, more interconnected and more dependent on third-party systems than anyone imagined when those frameworks were defined. The way we plan and ship has not really caught up. We still have standups, two-week sprints and backlogs that grow faster than anyone can refine them.
+Software has become far more complex, interconnected and dependent on third-party systems than anyone imagined when those frameworks were written. The way we plan and ship hasn't caught up. We still have standups, two-week sprints and backlogs that grow faster than anyone can refine them.
 
-Shape Up is not the final answer. AI and agentic workflows are already changing the question again. But for now it is the first process I have used that feels designed for how modern software actually ships.
+Shape Up isn't the final answer. AI and agentic workflows are already changing the question again. For now, though, it's the first process I've used that feels designed for how software is built today.
 
 ---
 
 ## What has worked
 
-**Uninterrupted delivery time.** You cannot ship anything meaningful in a two-week sprint. Meaningful work means research, experimentation, iteration and real integration. Shape Up gives the team enough runway to actually deliver something of substance. That alone changes the quality of the conversation.
+**Uninterrupted delivery time.** You can't ship anything meaningful in a two-week sprint. Meaningful work needs research, experimentation, iteration and real integration. Shape Up gives the team enough runway to deliver something of substance and that alone changes the quality of the conversation.
 
-**Adapting the cycle length.** Basecamp uses six weeks. That is not gospel. We run two five-week cycles per quarter, with a two-week cooldown at the start of the quarter and a one-week cooldown between cycles. It is not perfect but it fits the shape of how the rest of the organisation plans. You can adjust without breaking the spirit of it. Pick a length that works for your delivery rhythm, not the one on the tin.
+**Adapting the cycle length.** Basecamp uses six weeks, but that isn't gospel. We run two five-week cycles a quarter, with a two-week cooldown at the start of the quarter and a one-week cooldown between cycles. It isn't perfect, but it fits how the rest of the organisation plans. You can adjust it without breaking the spirit of the thing, so pick a length that suits your delivery rhythm rather than the one on the tin.
 
-**Cooldowns are real time.** Self-development is usually paid lip service. Companies say "use 10% of your sprint" and nobody does because sprints feel too short to spare the hours. Shape Up bakes in dedicated cooldown time between cycles. That is when engineers pick up side investigations, fix the tooling that has been annoying them for months, explore something new or try a technology they have been reading about. It is also where innovation genuinely happens. Innovation does not arrive on a Jira ticket.
+**Cooldowns are real time.** Most companies pay lip service to self-development. They say "use 10% of your sprint" and nobody does, because sprints feel too short to spare the hours. Shape Up builds dedicated cooldown time in between cycles. That's when engineers follow up side investigations, fix the tooling that's been annoying them for months or try a technology they've been reading about. A lot of innovation happens there and it was never going to arrive on a Jira ticket.
 
-**A healthier relationship with backlogs.** Shape Up argues for decentralised lists and no central backlog. I have struggled with this one, especially leading centralised teams that support many product teams. But Shape Up is right that backlogs are a time sink. I have seen backlogs grow into thousands of issues nobody ever revisits.
+**A healthier relationship with backlogs.** Shape Up argues for decentralised lists and no central backlog. I've struggled with this one, especially when leading central teams that support lots of product teams. But Shape Up is right that backlogs eat time. I've seen backlogs grow to thousands of issues nobody ever looks at again.
 
-What I have settled on. New items get added as they come up. During cooldowns, those items get two chances. If they do not make it into a cycle or get picked up during a cooldown across those two reviews, they are deleted. If it matters, it will come back. The list stays small. The priorities stay current. The effort we used to spend grooming a graveyard is gone.
-
----
-
-## The shift that told me it was working
-
-The clearest signal Shape Up was working at Houseful was not delivery pace. It was the shape of stakeholder conversations.
-
-Before Shape Up, product and engineering argued about priorities and timelines. After Shape Up, we argued about appetite. "Is this worth six weeks to us?" is a different question from "can you do it in six weeks?" The first puts the stakeholder in the position of making a business trade-off. The second puts engineering in the position of defending an estimate. One produces commitment. The other produces negotiation.
-
-Once stakeholders understood that a bet was a commitment to finish or stop, their behaviour changed. They shaped fewer pitches but shaped them better. They argued harder at the betting table and less during the cycle. Engineering stopped defending estimates and started defending the scope everyone had agreed to.
-
-That was the shift. Everything else followed from it.
+Here's where I've landed. New items get added as they come up and during cooldowns each item gets two chances. If it doesn't make it into a cycle or get picked up in a cooldown across those two reviews, it's deleted. If it matters, it'll come back. The list stays small, the priorities stay current and we no longer spend hours grooming a graveyard.
 
 ---
 
-## Where it fights back
+## How I knew it was working
 
-Rolling Shape Up out in an established organisation is where the theory meets the concrete.
+The clearest sign that Shape Up was working at Houseful wasn't delivery pace. It was how conversations with stakeholders changed.
 
-**Quarterly planning is hard-coded.** The company expects quarters. Finance expects quarters. Leadership reports in quarters. Shape Up's pure form ignores that. We adjusted cycle length to land cleanly inside a quarter, which is a concession to reality. You can fight this battle or you can work with it. I chose to work with it.
+Before Shape Up, product and engineering argued about priorities and timelines. Afterwards, we argued about appetite. "Is this worth six weeks to us?" is a very different question from "can you do it in six weeks?" The first asks the stakeholder to make a business trade-off. The second asks engineering to defend an estimate and that ends in negotiation rather than commitment.
 
-**Disciplines are siloed.** This is the one that hurts most. In many established organisations design does its own thing. Backend and cloud engineers build APIs. UI engineers work from whatever design hands over. Shape Up assumes collaboration from the start. A team in a room, virtually or physically, shaping the work together. What can we realistically ship in five weeks? Where are the risks? What is the rough shape of the solution? Most large organisations are not structured for this. Discipline leaders have their own roadmaps, their own targets and sometimes their own processes. Getting cross-discipline collaboration onto shaping sessions takes more effort than the methodology suggests.
+Once stakeholders understood that a bet meant finishing or stopping, their behaviour changed. They shaped fewer pitches but shaped them better. They argued harder at the betting table and less during the cycle. Engineering stopped defending estimates and started defending the scope everyone had agreed. Most of the other improvements followed from that.
 
-**Jira gets in the way.** The existing toolset was built around a traditional SDLC. Required fields, workflow assumptions, sprint artefacts everywhere. We worked around it in the short term until we understood enough to make small tweaks. I would not fight the tool first. Learn what you actually need, then adjust. Replacing Jira is a bigger project than changing how you deliver.
+---
 
-**Priorities change faster than cycles.** This is the one I am still wrestling with. Shape Up is supposed to give you stability by protecting the cycle. Quarterly planning is supposed to give you direction. In the AI era, company priorities shift more often than either of those rhythms assumes. You need short-term pivots without losing the longer company vision. I do not have a clean answer yet. What has helped is keeping cycle scope narrow enough that a mid-cycle pivot is painful but survivable. Keeping the vision explicit enough that any pivot has to justify itself against it.
+## Where it pushes back
+
+Rolling Shape Up out in an established organisation is where the theory meets reality.
+
+**Quarterly planning is hard-coded.** The company expects quarters, finance expects quarters and leadership reports in quarters. Pure Shape Up ignores all that. We adjusted the cycle length to fit cleanly inside a quarter, which is a concession to reality. You can fight that battle or work with it and I chose to work with it.
+
+**Disciplines are siloed.** This is the one that hurts most. In a lot of established organisations, design does its own thing, backend and cloud engineers build APIs and UI engineers work from whatever design hands over. Shape Up assumes collaboration from the start, with a team in a room (real or virtual) shaping the work together. What can we realistically ship in five weeks? Where are the risks? What's the rough shape of the solution? Most large organisations aren't set up for this. Discipline leads have their own roadmaps and targets and sometimes their own processes, so getting people from different disciplines into shaping sessions takes more effort than the book suggests.
+
+**Jira gets in the way.** The existing tooling was built around a traditional SDLC, with required fields, workflow assumptions and sprint artefacts everywhere. We worked around it at first, until we understood enough to make small tweaks. I wouldn't fight the tool first. Work out what you need, then adjust. Replacing Jira is a bigger project than changing how you deliver.
+
+**Priorities change faster than cycles.** I'm still wrestling with this one. Shape Up should give you stability by protecting the cycle and quarterly planning should give you direction. But company priorities now shift more often than either of those rhythms assumes. You need to be able to pivot in the short term without losing the longer-term company vision and I don't have a clean answer yet. What has helped is keeping cycle scope narrow enough that a mid-cycle pivot is painful but survivable and keeping the vision explicit enough that any pivot has to justify itself against it.
 
 ---
 
 ## A playbook to try it yourself
 
-Do not try to roll Shape Up out across the whole organisation at once. I have seen that fail. Start small, learn fast, share everything.
+Don't try to roll Shape Up out across the whole organisation at once. I've seen that fail. Start small, learn quickly and share everything.
 
-**Before your first cycle.**
+**Before your first cycle**
 
-- Pick two teams willing to experiment. Not ten. Change that works at small scale is cheap to expand. Change that fails at small scale is cheap to walk back.
-- Agree a cycle length that fits your financial and leadership reporting rhythm. Six weeks is not mandatory. We run two five-week cycles inside a quarter with cooldowns around them.
-- Pair each team with a senior engineer who can help shape pitches. Shaping is not a product manager's job alone. It needs technical judgement about what is actually buildable in the appetite.
-- Find a programme manager willing to be your documentation and accountability partner. They are your political cover inside the wider organisation and the most underrated role in a rollout.
+- Pick two teams willing to experiment, not ten. If the change works at small scale it's cheap to expand and if it fails it's cheap to walk back.
+- Agree a cycle length that fits your finance and leadership reporting rhythm. Six weeks isn't mandatory. We run two five-week cycles inside a quarter with cooldowns around them.
+- Pair each team with a senior engineer who can help shape pitches. Shaping isn't just a product manager's job. It needs technical judgement about what can be built within the appetite.
+- Find a programme manager willing to be your partner on documentation and accountability. They're your political cover in the wider organisation and the most underrated role in a rollout.
 
-**Running the first cycle.**
+**Running the first cycle**
 
-- Hold a real betting table before the cycle starts. Write down what is in, what is out and why. Share it.
-- Protect the cycle. No mid-cycle injections. If urgent work lands, it becomes a conversation about whether to kill an existing bet, not whether to stretch the cycle.
-- Run a real cooldown at the end. Not catch-up time. Not an extra sprint. Protected time for self-development, tooling and exploration.
-- Capture what shipped against what was bet on. The delta is your learning.
+- Hold a real betting table before the cycle starts. Write down what's in, what's out and why, then share it.
+- Protect the cycle. No mid-cycle additions. If urgent work lands, the conversation is about whether to kill an existing bet, not whether to stretch the cycle.
+- Run a real cooldown at the end. That means protected time for self-development, tooling and exploration rather than catch-up time or an extra sprint.
+- Compare what shipped with what was bet on. The difference is where you learn.
 
-**After your first cycle.**
+**After your first cycle**
 
-- Share the outcome widely. Engineering rollouts live or die on narrative. If nobody outside the two teams knows what happened, the experiment failed regardless of the result.
-- Tune the rhythm. Cycle length, shaping process, cooldown use. Expect to adjust.
-- Resist scaling too fast. Two more teams before ten.
+- Share the outcome widely. Engineering rollouts live or die on the story people hear. If nobody outside the two teams knows what happened, the experiment has failed whatever the result.
+- Tune the rhythm: cycle length, the shaping process and how cooldowns get used. Expect to adjust.
+- Don't scale too fast. Add two more teams before you add ten.
 
-Small, deliberate, documented. That is how new processes survive contact with a big organisation.
+Keep it small and deliberate and write everything down. That's how a new process survives contact with a big organisation.
 
 ---
 
 ## Why I enjoy it
 
-The reason I keep reaching for Shape Up is that it is honest.
+I keep reaching for Shape Up because it's honest about how work gets done.
 
-It forces real conversations about scope and appetite instead of pretending estimates are predictions. It gives engineers protected time without having to negotiate for it. It treats disagreement about what to build as a feature of the process, not a blocker.
+It forces proper conversations about scope and appetite instead of pretending estimates are predictions. It gives engineers protected time without them having to negotiate for it. And it treats disagreement about what to build as part of the process rather than something blocking it.
 
-Standups and sprint planning ask "what are we doing today?" Shape Up asks "is this still the right bet?" The second question is harder to answer and more useful to the business. Every team I have run this with ends up shipping fewer things and caring more about what they ship. That is the outcome I want as an engineering leader.
+Standups and sprint planning ask what we're doing today. Shape Up asks whether this is still the right bet, which is harder to answer and more useful to the business. Every team I've run it with has ended up shipping fewer things and caring more about what they ship and that's what I want as an engineering leader.
 
 ---
 
 ## What AI changes
 
-This is the open question. If [agentic workflows](/writing/agentic-sdlc) continue to shorten the time between specification and shipped code, do we still need cycles at all? Is this the return of continuous delivery and Kanban, with shaping happening on a much shorter loop?
+This is the open question. If [agentic workflows](/writing/agentic-sdlc) keep shortening the time between a specification and shipped code, do we still need cycles at all? Could this be the return of continuous delivery and Kanban, with shaping happening on a much shorter loop?
 
-I do not know yet. My instinct is that cycles still matter because humans still need protected time to think, collaborate and decide. Agents can produce code faster. They cannot decide what to build. The shape of the cycle may shrink, the cooldown may change character and the balance between human and agent work inside a cycle will keep moving.
+I don't know yet. My instinct is that cycles still matter because people still need protected time to think, collaborate and decide. Agents can produce code faster, but they can't decide what to build. Cycles may get shorter, cooldowns may change character and the balance between human and agent work inside a cycle will keep moving.
 
-For now, Shape Up is the process I reach for. It is the first one in a long time that feels like it respects both the complexity of modern software and the attention of the people building it.
+For now, Shape Up is the process I reach for. It's the first one in a long time that seems to respect both the complexity of modern software and the attention of the people building it.
