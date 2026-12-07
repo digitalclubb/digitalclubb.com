@@ -1,8 +1,8 @@
 ---
-title: "Watching the quality of AI-written code"
+title: "Testing whether AI agents can use a website"
 company: "Implera"
 period: "2026"
-summary: "A codebase quality intelligence platform that scores repositories across seven domains. Deterministic static analysis runs first, then AI specialist reviewers examine high-signal files. The output is a single explainable score that tracks over time."
+summary: "A free scan that sends real AI agents to a website to do real tasks, such as finding a price or reaching checkout. It shows where they get stuck, films every failure and ranks the fixes by the points they add to an Agent Score with a published method."
 order: 2
 published: true
 url: "https://implera.ai"
@@ -10,102 +10,147 @@ url: "https://implera.ai"
 
 ## Context
 
-AI coding assistants are writing more code than ever. Teams merge dozens of AI-generated pull requests a week, but nobody is watching what that does to the codebase. Test coverage drops, security patterns slip in, architectural boundaries erode.
+People are starting to hand tasks to AI agents. ChatGPT, Claude and Perplexity fetch pages for search, browser agents click through sites on someone's behalf and computer-use agents work from screenshots. A site that works for people may not work for any of them.
 
-Existing tools focus on either security scanning or code metrics in isolation. SonarQube gives you code smells, Snyk gives you vulnerabilities and CodeClimate gives you maintainability grades. None of them give you a single, explainable score across all quality dimensions that tracks over time, nor do they combine deterministic static analysis with AI-powered contextual review.
-
-Implera started as an AI code generation platform. Ideas went in, pull requests came out via an agent pipeline running on AWS ECS workers. That put it in direct competition with Cursor, Copilot and every other AI coding tool. The pivot was to stop generating code and start watching what those tools produce, which makes it complementary rather than competitive. The technical pivot went with it: the entire agent, worker and queue infrastructure was ripped out and replaced with a single serverless function running 21 deterministic analysis steps, which is simpler, cheaper and faster to ship.
+Implera tests whether agents can use a website. It went from first commit on 26 November 2026 to live on implera.ai on 2 December 2026.
 
 ## Problem
 
-The question Implera answers is straightforward: is my codebase getting better or worse?
+Site owners have no way to see their site the way an agent does. The tools that exist check markup: is there structured data, is robots.txt valid, does the page pass an accessibility audit. None of that tells you whether an agent got the price right or reached checkout.
 
-Teams adopting AI coding tools see velocity increase but have no structured way to track the quality impact. Test ratios decline, security anti-patterns appear and dependency hygiene slips. Each change is small on its own but they compound over time.
+Before building anything, I ran a private research study to test that assumption: real agents on 30 UK websites, six each of shops, software services, professional services, local businesses and publishers. 705 runs across 52 tasks, each with a hand-verified answer.
 
-Manual code review catches some of this, but reviewers are optimising for correctness and functionality, not for systemic quality trends. By the time someone notices that test coverage has dropped from 80% to 55%, the debt's already significant.
+- On 21 of the 30 sites, what agents managed disagreed with what a static check of the page predicted
+- In 15 task and mode pairs the markup looked fine and agents still failed
+- In 38 the markup looked lacking and agents got through anyway
+- On shops, agents reading the accessibility tree completed 96% of tasks; agents reading screenshots completed 45% on the same shops and tasks
+
+A score built only from markup would have been wrong in both directions. That result gated the rest of the build.
 
 ## Approach
 
-### Connecting a repository
+### A scan as the front door
 
-A GitHub App handles repository access with read-only permissions. Installation tokens are cached for 55 minutes with in-flight deduplication for concurrent requests. All GitHub API calls go through a rate-limit-aware fetch wrapper with exponential backoff.
+Enter an address, no sign-up. The scan reads robots.txt, the homepage and up to five more pages to work out what kind of site it is, then sets standard tasks for that kind: find a product price, reach checkout, find opening hours, reach an enquiry form.
 
-Implera never writes to your repository: no pull requests, no commits, no branch creation. This limits what the product can do (no auto-fix, no suggested changes in diffs) but it means the GitHub App needs minimal permissions and users trust it faster.
+Nobody checks a site's answers by hand before a scan, so tasks only exist where the answer can be proven from the site itself. A price counts only when the price in the product's structured data is also printed on the page. Every site also gets a question its own pages answer, drafted by Claude Haiku and kept only if the sentence it quotes appears word for word on the page. Where no answer can be proven, the task is left out and the report says why.
 
-### Seven quality domains
+### Three ways agents read a page
 
-Each repository is scored out of 100 across seven weighted domains:
+I can't run every company's agent, so each task runs five times in each of the three ways agents see a page:
 
-- **Security (20%):** committed secrets, dangerous APIs, dependency vulnerabilities, licence compliance
-- **Testing (20%):** test ratio, real coverage from LCOV and Istanbul reports, CI presence, test quality
-- **Architecture (20%):** circular dependencies, change coupling, complexity hotspots, module boundaries
-- **Performance (10%):** N+1 patterns, heavy imports, sequential awaits, file size
-- **Dependencies (10%):** vulnerability scanning against OSV for npm and PyPI, licence classification via SPDX, lockfile integrity
-- **Accessibility (10%):** 10 WCAG patterns across templates and CSS
-- **Documentation (10%):** README quality, environment variable coverage, documentation sync, key file presence
+- **Text:** the raw HTML with no JavaScript, as search fetchers and retrieval bots read it
+- **Structure:** the accessibility tree, as most browser agents read it
+- **Vision:** screenshots, clicking by position, as computer-use agents work
 
-### Two-layer analysis
+Results read like cross-browser testing. A size picker with no selected state passes in Structure if the role and name are there, then fails in Vision because nothing on screen shows what changed.
 
-The deterministic layer runs first as a single serverless function. Twenty-one sequential steps fetch the repository tree via a single recursive GitHub API call, filter and process up to 500 files and run pattern-based detections: 13 secret patterns, 16 dangerous API patterns, 10 accessibility patterns and 13 heavy import detections. It parses coverage reports, lockfiles and import graphs, detects circular dependencies via depth-first search, analyses 30 commits of git history for change coupling and scans transitive dependencies against OSV. This completes in 20 to 30 seconds for most repositories and produces a baseline score.
+### Pass or fail
 
-The AI layer runs in the background. Seven domain-specific reviewers are queued and processed by a cron worker running every minute. Each reviewer selects 10 to 15 high-signal files for its domain and sends them to Claude Haiku with a structured prompt requesting JSON output: summary, up to 8 findings with severity, confidence, file, line, evidence, explanation and recommendation. Findings are validated against actual file contents to prevent hallucination. If Claude references a file that doesn't exist, the finding is filtered out.
+Code decides pass or fail from where the agent ended up: the page it reached, the price it read, the form it found. The agent's claim never counts. Prices, times, dates and phone numbers are compared as values. When code can't tell whether an answer in words is right, the run is shown as unconfirmed and left out of the score rather than counted against the site.
 
-AI scores replace the deterministic scores when they complete. The bet is that an AI examining actual test quality and real code patterns is more accurate than counting test files. Once all seven reviewers finish, the overall score is recomputed.
+Routine runs use Claude Haiku 5.5. Every failure is rerun with Claude Sonnet 5.5 and only counts if that run fails too. In the research, the stronger model passed 15 of 38 reruns the routine model had failed, so without confirmation nearly 40% of those failures would have been wrong.
 
-### PR quality gates
+### The Agent Score
 
-PR quality gates enforce per-domain thresholds on every pull request via GitHub Check Runs. When a pull request is opened, analysis runs against the branch and results appear as inline annotations on the diff (security and accessibility detections, capped at 50) alongside a PR comment with the full score breakdown. A CI/CD integration via a GitHub Action and public API lets teams run analysis in their own pipelines.
+Four pillars, each with published weights: Act (can agents complete the job, 30%), Understand (can agents read the page, 30%), Access (can agents get in, 20%) and Trust (is what agents read true, 20%). Journeys carry the most weight because they're the only direct measure. Bands follow Lighthouse: good from 90.
 
-### Webhook-driven analysis
+Five runs is a small sample, so every rate carries a 95% Wilson score interval and the score comes with a likely range. A rescan only reports a change when the new score falls outside the old one's range. The method is versioned and published in full, and the method page reads its weights and thresholds from the same engine module that scores a scan, so the page can't drift from what a report does.
 
-Push events trigger analysis automatically for Pro users. The webhook handler validates the event, triggers the deterministic layer and queues the AI reviews, so the score stays current without manual intervention.
+### Evidence
+
+Every run is recorded step by step: a screenshot after each action, the agent's own words before it acts and a waterfall of where the time went. Fixes are ranked by the points they add, each with the published standard it follows, how to check it worked and a prompt to paste into Claude, ChatGPT or Cursor.
 
 ### Technical decisions
 
-SvelteKit with Svelte 5 runes, TypeScript, Tailwind CSS v4, Supabase for authentication and Postgres with row-level security and Vercel for deployment. The codebase is structured as a pnpm monorepo: a prerendered marketing site, the SSR application and the GitHub Action package.
+SvelteKit 3 with Svelte 5 runes, TypeScript and plain CSS on Cloudflare Workers. Marketing pages stay under a 30 KB JavaScript budget enforced in CI, with no third-party scripts.
 
-The frontend polls every 5 seconds while AI reviews are running. Score trend charts use ResizeObserver for responsive SVG rendering. Server-side syntax highlighting uses Shiki with dual-theme support via CSS variables.
+The scan engine is one package, built once and run everywhere. It ran the research locally, then shipped unchanged as a container image on Cloudflare Containers: Chromium behind an egress proxy. Each scan is a Cloudflare Workflow whose steps retry safely, so a container killed mid-scan picks up where it stopped. A governor Durable Object shares the engines between scans and holds a daily model budget. Reports and screenshots live in R2 in the EU. The scan service has no public route; only the website reaches it, through a service binding.
 
-The test suite has 373 unit tests across 20 files, running in under a second on Vitest. Tests encode what users expect rather than how the code works. Mocking happens at boundaries only: Supabase and GitHub API.
+The agent loop is my own thin loop on the Claude Messages API with Playwright actions as tools, plus prompt caching. A passing run is saved as a script, so a rescan replays the same path and only calls the model to read an answer or where a step no longer works. An unchanged site gets the same result and costs far less to rescan.
 
-### Performance hardening
+Every scanned page is treated as hostile. Only ports 80 and 443 are allowed, every host is resolved and checked against private and special-use addresses and every redirect and browser request is checked again. Scanned HTML is never rendered. No secret enters the model's context. Agents test as ImpleraBot, obey robots.txt and stop before any payment field.
 
-Demo pages use incremental static regeneration with a 24-hour edge cache and Cache-Control headers. The root layout skips all database queries for demo routes. GitHub installation tokens are cached with in-flight deduplication. The cron worker processes two jobs per invocation to stay within execution limits.
+The test suite has 670 tests across 47 files, including real Chromium in CI. CI also loads every page in a real browser against the build: axe at WCAG 2.2 AA in both themes, CSP and console errors, visible focus and lab LCP and CLS with Lighthouse's mobile throttling. Semgrep and `pnpm audit` run on every pull request.
+
+It uses the same SvelteKit-first approach as my other side projects and ships from one person's evenings.
 
 ## Tradeoffs
 
-### Deterministic-first, AI-second
+### Real agents over static checks
 
-Users see a dashboard with no scores while the AI layer runs. The deterministic layer completes in under 30 seconds, but those scores are held back. A score of 95 that drops to 20 after AI review would destroy trust. The alternative was showing the deterministic score with a "provisional" label, but that felt worse than showing nothing. Users wait 2 to 5 minutes for the full result.
+Static checks are fast, free and repeatable. Agent runs are slow, cost money and vary from run to run. The research showed static checks alone are wrong on most sites, so journeys carry the score. The cost is a scan that takes minutes rather than seconds, plus five runs per task and mode with intervals that show the variation.
 
-### 500 file cap
+### Proven answers only
 
-The analysis runs in a single serverless function with a 60-second timeout. Fetching and processing 500 files via the GitHub API is the practical ceiling. Files are risk-prioritised for security scanning: configuration files, authentication paths and API handlers go first. A 10,000-file hard limit prevents the function from even attempting repositories that would time out.
+A scan only sets a task when the site proves its own answer. That means some sites get fewer tasks than they deserve, and a site with no provable answers gets no Agent Score at all. The alternative was letting a model judge whether an answer looked right, which would have made every score unverifiable.
 
-Most repositories under 1,000 files complete in 15 to 25 seconds. Repositories with 2,000 to 5,000 files take 40 to 55 seconds and occasionally time out on the content-fetching step. Root path scoping lets monorepo users target a specific workspace. For very large repositories, the public API and CI integration run analysis in a less time-constrained environment.
+### Three modes instead of named agents
 
-The alternative was a queue-based architecture. The previous version of the product ran on AWS ECS with SQS workers. That infrastructure was removed because the simplicity of one function and one request is worth the constraint.
+The report can't tell you how ChatGPT's agent specifically behaves. Testing the three ways all agents read a page is a stand-in. It also doesn't need changing every time an AI company launches a new agent.
 
-### AI scores replace deterministic scores
+### An identified bot
 
-When Claude reviews a domain, its score overwrites the heuristic score entirely. The risk is hallucination. Mitigation is structural: findings are validated against actual file contents, capped at 8 per domain and rejected if they reference files that don't exist. When a user dismisses a finding, the domain score recalculates in real time and the overall score updates.
+Implera tests as ImpleraBot and never poses as another company's agent. So it can't tell you how a firewall treats GPTBot or ClaudeBot directly, only what robots.txt says to each named agent and how the firewall answered ImpleraBot. Posing as someone else's crawler would cover more. It would also lose site owners' trust.
 
-### Claude Haiku over larger models
+### Hard limits on spend
 
-Each analysis triggers 8 API calls (7 domain reviewers plus a context review). At Haiku pricing, a full analysis costs roughly $0.08. With Sonnet that would be roughly $0.80. With Opus, roughly $8. At scale, the difference between $0.08 and $8 per analysis is the difference between a viable free tier and unsustainable unit economics.
+A $5 daily model budget, four engines and abuse limits per connection and per network mean a busy day queues people rather than failing them. In a load test, 500 scans started in the same minute all got a report link and a queue position, and the queue drained in about 50 minutes. The cost is waiting: a scan started in that minute could take up to 50 minutes to begin.
 
-Haiku's structured output quality is good enough. The prompts constrain output to JSON with a fixed schema, which smaller models handle reliably. Prompt engineering (structural context, file-level test coverage data, directory tree and API route enumeration) matters more than model size.
+### Launched before the research gates closed
 
-### Read-only access
-
-Implera never writes to your repository. This rules out auto-fix suggestions and inline code changes, but it means the GitHub App needs minimal permissions and reduces the trust barrier to connecting a codebase. Every competitor in this space asks for write access.
-
-### Cloud-only
-
-Supabase and Vercel mean no self-hosting option. Enterprise teams with air-gapped environments can't use it. The tradeoff is velocity: deploying to Vercel with zero infrastructure management lets one person ship weekly.
+I launched with 7-day replays, repeatability on 30 sites and a practitioner review of reports still open. Waiting for every gate would have meant weeks without a single real scan. The method page says what has been validated and what hasn't, so the gaps are public.
 
 ## Outcome
 
-The platform is live with Stripe billing active. The free tier offers 10 analyses per month across all seven domain reviews. Pro unlocks unlimited analyses, automatic scanning on every push, PR quality gates and organisation sharing.
+Implera is live on implera.ai with free scans and no sign-up. Its own scan scored 99, with a range of 94 to 100.
 
-The analysis engine handles repositories across JavaScript, TypeScript, Python and Go. The features that get the most immediate response are the code quality pattern scanner (surfacing TODO and debug statements people know are there but have never quantified) and the async anti-pattern detector. The score trend over time is the stickiest feature. Once someone sees their score move from 55 to 68 over three weeks, they keep coming back.
+The static checks have been tested by hand: on 40 UK sites, 250 of 251 results agreed with a person checking the site itself, with no false fails. Research runs cost $0.0025 on average, and static checks plus three structure journeys took a median of 51 seconds, which makes daily monitoring viable.
+
+Right now anyone can scan a site and leave an email address under the report to hear when monitoring opens.
+
+## Roadmap
+
+### Soft launch
+
+The next step is 200 real scans by invited people, then fixing the top 10 issues they surface. Alongside that, the research checks still open: replays a week after the first runs to prove saved paths hold up, repeatability across 30 sites and a review of 10 reports by five practitioners.
+
+### The user journey
+
+The free scan is the marketing. Every report is a public page that gets shared and compared, so each scan can bring in the next visitor. The journey after that is planned in four steps:
+
+- **Scan:** free, no sign-up, a few minutes
+- **Watch:** under every report, "Watch this site". A free account rescans one site weekly, keeps its history, draws a trend chart and tracks one competitor. The account is asked for after the report, never before it
+- **Trial:** every new account gets daily runs for 14 days, then drops back to weekly unless it pays. On sign-up the chart has one point. After two weeks of daily runs it shows a real trend, and going back to weekly points is the reason to upgrade
+- **Pay:** most people will upgrade when they hit a limit or when the first alert catches a real break
+
+Free accounts keep the trend chart. Paid plans add more frequent runs, more journeys and more sites.
+
+### Daily monitoring
+
+Monitoring is what people will pay for. A release, a new cookie banner or a firewall rule can shut agents out overnight, and a one-off scan won't catch that.
+
+- **Schedules:** daily by default, plus a run on every deploy, with deploy markers from GitHub, Vercel, Netlify and Cloudflare webhooks
+- **Agent budgets:** set a floor such as "checkout success at least 80%" and get an alert when it's breached, later failing a CI build
+- **Alerts:** email and Slack, with a visual diff of the failing step against the last good run
+- **Custom journeys:** written in plain English, each stating what success looks like so code still decides pass or fail
+- **Competitors:** a leaderboard against rival sites on the same journeys
+- **Fix loop:** every fixed finding is re-tested and the dashboard shows the score change it caused
+
+The replay cache keeps this cheap. A daily rescan of an unchanged site mostly replays saved paths without calling a model.
+
+### Paid plans
+
+The planned tiers, in US dollars to match the market:
+
+- **Free:** one site watched weekly, 3 journeys, 30 days of history
+- **Starter ($39 a month):** daily runs, alerts the day a task breaks, every fix with an AI prompt, a year of history
+- **Growth ($149 a month):** 5 sites, runs on every deploy, Slack, the API and CI
+- **Agency ($399 a month):** 25 sites, client workspaces and white-label reports
+- **Enterprise:** hourly runs, single sign-on and custom terms
+
+The funnel targets to test are 20% of scanners creating an account and 5% of accounts paying within 60 days. Both are guesses to check against real numbers.
+
+### Later
+
+Two modules follow once monitoring has paying sites. Agent traffic intelligence uses server-side data to show which agents visit, what they read and whether AI assistants send visitors back. An AI visibility add-on tracks whether ChatGPT, Claude, Gemini and Perplexity mention a brand, tied back to whether agents can then use the site. Developers will also get an MCP server, so a coding agent can list open findings, read the evidence and trigger a re-test without leaving the editor.

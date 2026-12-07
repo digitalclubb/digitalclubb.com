@@ -7,7 +7,7 @@
 
 	const taglines: Record<string, string> = {
 		remindwise: 'Household renewal tracking',
-		implera: 'Codebase quality intelligence',
+		implera: 'Testing websites with real AI agents',
 		comparia: 'Structured decision-making',
 		equalplay: 'Fair rotations for youth sport',
 		isthisdodgy: 'Plain-English scam checking',
@@ -24,7 +24,7 @@
 		},
 		implera: {
 			src: '/products/implera.png',
-			alt: 'Implera quality analysis pipeline showing a GitHub repository flowing through deterministic and AI review layers across seven domains to produce a quality score'
+			alt: 'Implera homepage asking whether AI agents can actually use your website, beside a sample report with an Agent Score of 76 and scores for the Act, Understand, Access and Trust pillars'
 		},
 		comparia: {
 			src: '/products/comparia.png',

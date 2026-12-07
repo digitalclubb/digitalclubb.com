@@ -61,7 +61,7 @@ Keeping that understanding takes deliberate effort:
 - Documentation that stays current, because in this model it's context for AI systems and a record of decisions that might otherwise be lost, as well as a reference for other people
 - Tooling that shows how the codebase is changing over time: trends as well as diffs, what's growing, what's drifting and where complexity is building up
 
-I built [Implera](https://implera.ai) partly to explore this. I was less interested in code generation than in visibility. How do you keep engineers informed about what AI is producing without asking them to review every line? I haven't answered that yet, but I think it's the question that matters most.
+How do you keep engineers informed about what AI is producing without asking them to review every line? I haven't answered that yet, but I think it's the question that matters most.
 
 ---
 

@@ -8,7 +8,7 @@
 		remindwise:
 			'RemindWise dashboard showing household records including car insurance, boiler service and MOT with status indicators and renewal dates',
 		implera:
-			'Implera quality analysis pipeline showing a GitHub repository flowing through deterministic and AI review layers across seven domains to produce a quality score',
+			'Implera homepage asking whether AI agents can actually use your website, beside a sample report with an Agent Score of 76 and scores for the Act, Understand, Access and Trust pillars',
 		comparia:
 			'Comparia comparison table scoring three televisions across picture quality, gaming, price, brightness and value, with a recommended choice',
 		equalplay:
