@@ -9,7 +9,7 @@
 		remindwise: 'Household renewal tracking',
 		implera: 'Testing websites with real AI agents',
 		comparia: 'Structured decision-making',
-		equalplay: 'Fair rotations for youth sport',
+		equalplay: 'Rugby coaching for U7 to U12',
 		isthisdodgy: 'Plain-English scam checking',
 		ispollenhigh: 'UK pollen levels, answered fast',
 		ispowercheap: 'When the grid is cheap, in one word',
@@ -20,7 +20,7 @@
 	const images: Record<string, { src: string; alt: string }> = {
 		remindwise: {
 			src: '/products/remindwise.png',
-			alt: 'RemindWise dashboard showing household records including car insurance, boiler service and MOT with status indicators and renewal dates'
+			alt: 'Remindwise homepage with the headline Your household, remembered, a line about tracking renewals, subscriptions, policies and services and a Start remembering button'
 		},
 		implera: {
 			src: '/products/implera.png',
@@ -28,11 +28,11 @@
 		},
 		comparia: {
 			src: '/products/comparia.png',
-			alt: 'Comparia comparison table scoring three televisions across picture quality, gaming, price, brightness and value, with a recommended choice'
+			alt: 'Comparia homepage with the headline Compare anything. Decide with confidence, a line about pasting two links or describing a decision and a Start a decision button'
 		},
 		equalplay: {
 			src: '/products/equalplay.png',
-			alt: 'Equal Play game view showing playing and bench groups with player chips, next substitution suggestion and make sub action'
+			alt: 'Equal Play homepage with a navy hero asking which age group you coach, grade buttons from U7 to U12 and a drill diagram from a ready-made session'
 		},
 		isthisdodgy: {
 			src: '/products/isthisdodgy.png',
@@ -52,7 +52,7 @@
 		},
 		isitsafetoswim: {
 			src: '/products/isitsafetoswim.png',
-			alt: 'isitsafetoswim.com showing an editorial verdict card on warm off-white paper: a red tone stripe, the location kicker "Brighton Central", the bathing-water name in big serif and a huge serif "No." with the reason "Sewage discharged 1.2km away 3 hours ago" beside it, a three-stripe green amber red rule under the masthead and an "Updated 2 minutes ago" line'
+			alt: 'isitsafetoswim.com homepage in dark mode with a green amber red rule under the masthead, the serif headline "Is it safe to swim?", a search box for a beach, town or postcode, a Use my location button and a line counting 701 designated bathing waters across the UK'
 		}
 	};
 </script>

@@ -6,13 +6,13 @@
 
 	const alts: Record<string, string> = {
 		remindwise:
-			'RemindWise dashboard showing household records including car insurance, boiler service and MOT with status indicators and renewal dates',
+			'Remindwise homepage with the headline Your household, remembered, a line about tracking renewals, subscriptions, policies and services and a Start remembering button',
 		implera:
 			'Implera homepage asking whether AI agents can actually use your website, beside a sample report with an Agent Score of 76 and scores for the Act, Understand, Access and Trust pillars',
 		comparia:
-			'Comparia comparison table scoring three televisions across picture quality, gaming, price, brightness and value, with a recommended choice',
+			'Comparia homepage with the headline Compare anything. Decide with confidence, a line about pasting two links or describing a decision and a Start a decision button',
 		equalplay:
-			'Equal Play game view showing playing and bench groups with player chips, next substitution suggestion and make sub action',
+			'Equal Play homepage with a navy hero asking which age group you coach, grade buttons from U7 to U12 and a drill diagram from a ready-made session',
 		isthisdodgy:
 			'isthisdodgy.co.uk showing a pasted delivery-fee text returned as a likely dodgy verdict, with the reasons behind it and advice on what to do next',
 		ispollenhigh:
@@ -22,7 +22,7 @@
 		isthisaromanroad:
 			'isthisaromanroad.com showing a large serif "Yes." verdict on parchment with a thin gold rule beneath, the italic sub-line "You stand on the line of Watling Street", and a parchment-toned map alongside with the road traced as a terracotta line through Kent and a verdigris pin marking the user\'s location',
 		isitsafetoswim:
-			'isitsafetoswim.com showing an editorial verdict card on warm off-white paper: a red tone stripe, the location kicker "Brighton Central", the bathing-water name in big serif and a huge serif "No." with the reason "Sewage discharged 1.2km away 3 hours ago" beside it, a three-stripe green amber red rule under the masthead and an "Updated 2 minutes ago" line'
+			'isitsafetoswim.com homepage in dark mode with a green amber red rule under the masthead, the serif headline "Is it safe to swim?", a search box for a beach, town or postcode, a Use my location button and a line counting 701 designated bathing waters across the UK'
 	};
 
 	const imageAlt = $derived(alts[data.meta.slug] ?? `${data.meta.company} product screenshot`);
